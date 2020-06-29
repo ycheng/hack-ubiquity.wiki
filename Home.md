@@ -1,6 +1,19 @@
 Welcome to the hack-ubiquity wiki!
 
 
+Q: how about oobe and first boot?
+* oem-config is set by command "/usr/sbin/oem-config-prepare", and it will
+  * check file and decide which frontend to use
+  * do some cleanup, like rm /home/oem/.ssh/known_hosts
+  * enable oem-config.service and oem-config.target
+  * set-default oem-config.target, so will run one-config on next boot.
+* oobe run oem-confg-wrapper
+* oem-config-wrapper will remove file "/var/lib/oem-config/run"
+* for dell-recovery, it's call by /usr/share/dell/scripts/non-negotiable/05-enable-oem-config.sh
+
+
+Q: how ubiquity know it's stage 1 or stage 2.
+
 Somerville image, kernel parameter `automatic-ubiquity' is used in phase1 and phase2
 * check /cdrom/factory/common.cfg
 
@@ -17,10 +30,3 @@ Focal:
 * try to run X with driver in main/fbdev/vesa
 * and then run ubiquity in X
 
-
-Q: how ubiquity know it's stage 1 or stage 2.
-
-
-Q: how about oobe and first boot?
-* oobe run oem-confg-wrapper
-* oem-config-wrapper will remove file "/var/lib/oem-config/run". Could be the key?
