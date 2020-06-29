@@ -1,7 +1,8 @@
 Welcome to the hack-ubiquity wiki!
 
 
-Q: how about oobe and first boot?
+Q: how about oobe and general boot?
+* general boot: graphic.target
 * oem-config is set by command "/usr/sbin/oem-config-prepare", and it will
   * check file and decide which frontend to use
   * do some cleanup, like rm /home/oem/.ssh/known_hosts
