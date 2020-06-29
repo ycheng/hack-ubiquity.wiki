@@ -23,4 +23,4 @@ Q: how ubiquity know it's stage 1 or stage 2.
 
 Q: how about oobe and first boot?
 * oobe run oem-confg-wrapper
-* oem-config-wrapper will remove file "/var/lib/oem-config/run". Could be the key.
+* oem-config-wrapper will remove file "/var/lib/oem-config/run". Could be the key?
