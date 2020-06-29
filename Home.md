@@ -1,19 +1,23 @@
 Welcome to the hack-ubiquity wiki!
 
-
-Q: how about oobe and general boot?
-* general boot: graphic.target
-* oem-config is set by command "/usr/sbin/oem-config-prepare", and it will
+Q: how about oobe is confined vs general boot?
+* General boot: graphic.target
+* oem-config mode (or OOBE mode) is set by command "/usr/sbin/oem-config-prepare", and it will
   * check file and decide which frontend to use
   * do some cleanup, like rm /home/oem/.ssh/known_hosts
   * enable oem-config.service and oem-config.target
   * set-default oem-config.target, so will run one-config on next boot.
-* oobe run oem-confg-wrapper
+* oobe run oem-config-firestboot and will run oem-confg-wrapper
 * oem-config-wrapper will remove file "/var/lib/oem-config/run"
 * for dell-recovery, it's call by /usr/share/dell/scripts/non-negotiable/05-enable-oem-config.sh
 
+OOBE mode:
+* oem-config-firstboot
+  * run oem-config-wrapper
+  * systemdctl set-target graphic.target
+  * remove account "oem", etc.
 
-Q: how ubiquity know it's stage 1 or stage 2.
+Q: how ubiquity knows it's stage 1 or stage 2.
 
 Somerville image, kernel parameter `automatic-ubiquity' is used in phase1 and phase2
 * check /cdrom/factory/common.cfg
@@ -30,4 +34,3 @@ Focal:
 /usr/bin/ubiquity-dm (python script)
 * try to run X with driver in main/fbdev/vesa
 * and then run ubiquity in X
-
