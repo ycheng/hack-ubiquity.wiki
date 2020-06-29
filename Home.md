@@ -1,5 +1,11 @@
 Welcome to the hack-ubiquity wiki!
 
+TODO:
+* give maas image a test.
+* how maas image set graphic mode as default?
+* how Somerville set secure boot after OOBE?
+* if Somerville don't put nosb in /cdrom, will secure boot been set?
+
 Q: how about oobe is confined vs general boot?
 * General boot: graphic.target
 * oem-config mode (or OOBE mode) is set by command "/usr/sbin/oem-config-prepare", and it will
