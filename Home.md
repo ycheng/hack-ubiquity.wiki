@@ -10,7 +10,7 @@ TODO:
 * how Somerville set secure boot after OOBE?
 * if Somerville don't put nosb in /cdrom, will secure boot been set?
 
-Q: how about oobe is confined vs general boot?
+Q: how about oobe is config-ed vs general boot?
 * General boot: graphic.target
 * oem-config mode (or OOBE mode) is set by command "/usr/sbin/oem-config-prepare", and it will
   * check file and decide which frontend to use
