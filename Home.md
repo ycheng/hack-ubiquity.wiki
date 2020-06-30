@@ -2,9 +2,9 @@ Welcome to the hack-ubiquity wiki!
 
 TODO:
 * test cert-ubiquity-oem-oobe that:
-  * as is: 
-  * don't reboot: 
-  * don't seed:
+  * as is: will boot into ramdisk, so it failed
+  * don't reboot: didn't skip oobe at all.
+  * don't seed: will boot into ramdisk, so it failed.
 * give maas image a test.
 * how maas image set graphic mode as default?
 * how Somerville set secure boot after OOBE?
