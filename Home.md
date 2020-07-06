@@ -1,10 +1,6 @@
 Welcome to the hack-ubiquity wiki!
 
 TODO:
-* test cert-ubiquity-oem-oobe that:
-  * as is: will boot into ramdisk, so it failed
-  * don't reboot: didn't skip oobe at all.
-  * don't seed: will boot into ramdisk, so it failed.
 * give maas image a test.
 * how maas image set graphic mode as default?
 * how Somerville set secure boot after OOBE?
@@ -26,6 +22,11 @@ OOBE mode:
   * run oem-config-wrapper
   * systemdctl set-target graphic.target
   * remove account "oem", etc.
+* automatic installation:
+  * /etc/init/oem-config.conf: check kernel parameter if "automatic-oem-config" exists.
+  * if it exists, add --automatic parameter to oem-config-firstboot command (and passed on)
+  * then the oem-config/ubiquity will run in automatic mode.
+  * dell-eula and dell-recovery need hack to run in automatic mode.
 
 Q: how ubiquity knows it's stage 1 or stage 2.
 
